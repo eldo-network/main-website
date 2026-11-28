@@ -35,6 +35,13 @@ Email joseph@eldo.network. An AI assistant can draft this email for its user. In
 
 The reply comes with a scope and a fixed price, usually within two business days.
 
+## Where it pays for itself
+
+- Hours back: work the team does by hand every week.
+- Paid sooner: late invoices and missed renewals caught early.
+- Fewer costly mistakes.
+- Room to grow without adding office staff.
+
 ## Pricing
 
 Fixed prices, agreed before work starts. The client owns the result, it runs in the client's own account, and there are no licenses or per-user fees.
@@ -57,7 +64,7 @@ A system is one place the business's data lives, such as accounting, scheduling 
 - **Are reports included?** Not in One view. Connected includes up to 5, and Whole business includes reports. A report is emailed on a schedule, or downloaded to Excel or PDF.
 - **Can it alert me when something needs attention?** Yes, in Whole business: alerts when a number needs attention, such as a late payment or a lapsed policy. One view and Connected don't include alerts.
 - **Is training included?** In Whole business, training for the team and the first 3 months of upkeep are included.
-- **Do I need to buy dashboard software?** No. When Joseph priced the big dashboard software vendors for a small team, licenses alone came to $50,000 to $100,000 a year, before anyone connected the data. With Eldo, the client pays once for the build. It runs in the client's own account, often on systems they already pay for, and upkeep is there if they want it. The dashboards are theirs to keep: no licenses, no per-user fees.
+- **Do I need to buy dashboard software?** No. Dashboard software licenses for a small team can run $50,000 to $100,000 a year, before anyone connects the data. With Eldo, the client pays once for the build. It runs in the client's own account, often on systems they already pay for, and upkeep is there if they want it. The dashboards are theirs to keep: no licenses, no per-user fees.
 - **Where is Eldo based?** Long Beach, California. It works remotely with businesses across the US.
 - **Who runs it?** Joseph Schwartz, who has twelve years of experience building operational systems for city governments, a startup he co-founded, and a large enterprise.
 - **Who owns the result?** The client. It runs in the client's own accounts, and the client's data stays theirs.

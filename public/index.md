@@ -22,7 +22,7 @@ Eldo keeps what works and builds around it. When something has to go, it's repla
 - **A simple app for the thing tracked in a spreadsheet.** Built around how the team actually works, with the right people seeing the right things.
 - **Moving off old software without stopping work.** The business moves to a new system in steps while it keeps running.
 
-**Own it instead of renting it.** When Joseph priced the big dashboard software vendors for a small team, licenses alone came to $50,000 to $100,000 a year, before anyone connected the data. With Eldo, the client pays once for the build. It runs in the client's own account, often on systems they already pay for, and upkeep is there if they want it. The dashboards are theirs to keep: no licenses, no per-user fees.
+**Own it instead of renting it.** Dashboard software licenses for a small team can run $50,000 to $100,000 a year, before anyone connects the data. With Eldo, the client pays once for the build. It runs in the client's own account, often on systems they already pay for, and upkeep is there if they want it. The dashboards are theirs to keep: no licenses, no per-user fees.
 
 Larger work too: moving off a system the whole business depends on, keeping patient, tenant or client records locked down, and bringing together information spread across locations, vendors and clouds.
 
@@ -47,6 +47,13 @@ And most businesses that run on more software than they'd like.
 2. **Start small.** One view of the business's own numbers, built on the system it already has. Scoped and priced up front, so the owner can see the value before committing to more.
 3. **A project, only if the first piece earns it.** Built around the result the owner wants, at a fixed price agreed before work starts.
 4. **Ongoing care, if wanted.** Eldo keeps it running and makes small changes along the way.
+
+## Where it pays for itself
+
+- **Hours back:** work the team does by hand every week.
+- **Paid sooner:** late invoices and missed renewals caught early.
+- **Fewer costly mistakes.**
+- **Room to grow** without adding office staff.
 
 ## What it costs
 
