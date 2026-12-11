@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Blocks every network request: the page must work with no internet. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Your portfolio</title>
+<style>
+:root {
+  --bg: #faf8f3; --card: #fff; --text: #1b2a3a; --line: #e3ddd1;
+  --good: #2f5d50; --bad: #9a3f22; --muted: #5a6672;
+  --age0: #e3bfae; --age1: #c98c71; --age2: #b0603f; --age3: #7d2f17;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 16px; }
+footer { max-width: 1200px; margin: 0 auto; padding: 16px 20px 40px; color: var(--muted); font-size: 14px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h1:focus { outline: none; }
+h2 { font-size: 18px; margin: 0; font-weight: 650; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* Home: three numbers */
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; margin: 28px 0 32px; }
+.number:first-child { grid-column: 1 / -1; }
+.number .label { font-size: 15px; color: var(--muted); }
+.number .value { font-size: 32px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; margin: 2px 0; }
+.number:first-child .value { font-size: 42px; }
+.number .note { font-size: 15px; color: var(--muted); }
+
+/* Home: cards */
+.cards { display: grid; gap: 16px; }
+.card {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px; color: inherit; text-decoration: none;
+}
+.card:hover { border-color: var(--text); }
+.card:active { background: var(--bg); }
+.card .top { display: flex; justify-content: space-between; align-items: baseline; }
+.card .open { color: var(--muted); font-size: 15px; }
+.card .big { font-size: 34px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; margin: 10px 0 2px; }
+
+.bar { display: flex; gap: 2px; height: 14px; margin: 16px 0 10px; }
+.bar span { border-radius: 2px; min-width: 4px; }
+.age-key { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; font-size: 15px; align-items: center; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; }
+.age-key .amt { text-align: right; }
+.counts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 14px; }
+.renewed { margin-top: 10px; }
+.counts .n { font-weight: 650; text-align: right; }
+
+/* Lists */
+.back {
+  display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 8px; padding: 0 12px 0 0;
+  color: var(--text); text-decoration: none; font-weight: 600;
+}
+.back:hover { text-decoration: underline; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.filters button {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 22px;
+  background: var(--card); color: var(--text); font: inherit; cursor: pointer;
+}
+.filters button:hover { border-color: var(--text); }
+.filters button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; font-weight: 600; }
+.summary { margin: 0 0 14px; }
+.section-head { margin: 28px 0 12px; }
+.section-head:first-child { margin-top: 0; }
+.empty { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.tag { display: inline-block; padding: 1px 10px; border: 1px solid currentColor; border-radius: 12px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sub { display: block; font-size: 14px; color: var(--muted); font-weight: 400; }
+
+/* Phone: each row is a small block */
+table, tbody { display: block; width: 100%; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+tr {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+td { display: flex; justify-content: space-between; gap: 16px; grid-column: 1 / -1; padding: 0; min-width: 0; text-align: right; }
+td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+td.tenant, td.lead, td.property, td.unit { grid-column: auto; }
+td.tenant::before, td.lead::before, td.property::before, td.unit::before { content: none; }
+td.tenant { order: -4; font-weight: 650; font-size: 17px; text-align: left; overflow-wrap: anywhere; }
+td.lead { order: -3; justify-content: flex-end; font-weight: 650; font-size: 17px; }
+td.property { order: -2; text-align: left; color: var(--muted); }
+td.unit { order: -1; justify-content: flex-end; color: var(--muted); padding-bottom: 4px; }
+td.none { display: none; }
+
+/* Laptop */
+@media (min-width: 1100px) {
+  main { padding: 48px 32px 24px; }
+  footer { padding: 16px 32px 48px; }
+  h1 { font-size: 34px; }
+  .numbers { grid-template-columns: 1.5fr 1fr 1fr; margin: 40px 0 44px; }
+  .number:first-child { grid-column: auto; }
+  .number .value, .number:first-child .value { font-size: 44px; }
+  .cards { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { padding: 24px; }
+
+  table { display: table; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  thead { display: table-header-group; position: static; clip-path: none; }
+  tbody { display: table-row-group; }
+  tr { display: table-row; }
+  th, td, td.none { display: table-cell; padding: 11px 12px; text-align: left; vertical-align: top; }
+  th { font-size: 14px; font-weight: 600; color: var(--muted); }
+  td { border-top: 1px solid var(--line); font-size: 15px; }
+  td::before { content: none !important; }
+  td.tenant, td.lead { font-size: 15px; overflow-wrap: normal; }
+  td.property, td.unit { color: inherit; padding-bottom: 11px; }
+  td.unit, td.date { white-space: nowrap; }
+  th.num, td.num { text-align: right; }
+}
+</style>
+</head>
+<body>
+<main id="app"><noscript>This page needs JavaScript turned on.</noscript></main>
+<footer>Sample data. Made by Eldo.</footer>
+
+<!-- Part 1: the made-up data, the sums, and the HTML for each screen.
+     Nothing here touches the page, so check.js can run it on its own. -->
+<script id="model">
+"use strict";
+
+/* ---------- Same numbers every load ---------- */
+function makeRandom(seed) {
+  return function () {
+    seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- Invented names ---------- */
+var PROPERTIES = [
+  ["Fennimoor Square", "retail", 10], ["Larkspindle Plaza", "retail", 9], ["Copperwick Corner", "retail", 8],
+  ["Marlowbee Center", "retail", 7], ["Old Kettle Shops", "retail", 6], ["Dapplewood Crossing", "retail", 6],
+  ["Quayberry Market", "retail", 5], ["Tamsin Row", "retail", 5],
+  ["Ironthistle Park", "industrial", 7], ["Gantrywick Works", "industrial", 6], ["Flintmoor Depot", "industrial", 5],
+  ["Brassgrove Sheds", "industrial", 4], ["Loamgate Warehouse", "industrial", 3],
+  ["Willowquay Apartments", "residential", 48], ["Hollowfern Flats", "residential", 44], ["Umberlane Court", "residential", 40],
+  ["88 Larkspindle Road", "residential", 36], ["Nettlebrook Homes", "residential", 34], ["Thrushgate House", "residential", 32],
+  ["Mistlecombe Terrace", "residential", 30], ["210 Tannerquill Street", "residential", 26], ["Pebblewren Gardens", "residential", 22],
+  ["Sorrelgate Lofts", "residential", 18], ["41 Oakumber Lane", "residential", 14]
+];
+var VACANT = { retail: 4, industrial: 1, residential: 20 };
+var ANCHOR = "Oskeldine Market";
+var RETAIL_WORDS = "Zindlewick Morrabelle Tavrino Plonkett Quibbern Fennivar Brundlow Cassowen Drimmel Elvaroon Frostquill Gorrinda Hobblewren Ildrake Jessamoor Kettlorn Lumbrick Mellowisp Nubbington Ostrivel Pindlemar Quillory Rumbelka Sorrelune Tindervane Ulmerick Vesperoon Wozzelby Yarrowmint Zephrandle Bramblotte Cindermoss Dapplenook Emberlune Fiddlemarsh Grumbold Huckleforth Inkleby Jorvandle Kindlemoor Larkumbra Mizzenfold Nettlequay Oatenshire Puddlecombe Quartermoss Riddleby Skylarrow Thistlewump Umberlyn Velmarsh Whimbrook".split(" ");
+var RETAIL_TRADES = "Bakery|Shoes|Books|Dental|Optical|Nail Studio|Pizza|Hardware|Pet Supply|Coffee|Cleaners|Fitness|Toys|Florist|Pharmacy|Noodles".split("|");
+var INDUSTRIAL_WORDS = "Ashkettle Boggleton Crankshore Dunderfell Eversprock Flintwhistle Gantrevale Hammerlyn Ironquay Jaspergrind Knurlbeck Loamstead Mortiswick Nackerby Orewhistle Palletoon Quarrelock Rivetmere Sprocketdown Tonkerville Xandermill Yondervale Zoltwick Wharfling".split(" ");
+var INDUSTRIAL_TRADES = "Packaging|Cold Storage|Millwork|Plating|Freight|Tool & Die|Signs|Cabinets".split("|");
+var FIRST = "Ada Ben Cora Dev Elio Fay Gus Hana Ivo June Kai Lena Milo Nia Omar Pia Quinn Rosa Sam Tess Uma Vik Wren Xena Yuri Zoe Amir Bea Cruz Dina".split(" ");
+var LAST = "Quillfeather Marrowby Tannersly Ostrowane Pemberlath Thistlecrow Hollowick Brackenroe Vandermoss Wrenfold Applequill Dunmarrow Fernsworthy Grindlemoor Kestrelane Locksparrow Mossingtide Nightingrove Oakumber Pennyfeld Quarringale Rookhollow Silverthwack Tumbleden Underbough Vexholm Willowmarch Yellowick Zeltenby Amberquill Bluntwhistle Crumholt Dewberrow Eldermarrow Foxglimmer Goosewick Harrowmint Inglestrow".split(" ");
+var CARRIERS = ["Fernquill Mutual", "Bricklewane Casualty", "Tidewrenn Insurance", "Oakmantel Assurance", "Pallisorn Indemnity"];
+
+/* Money paid on late balances during the last 7 days (made up). */
+var PAID_SINCE_LAST_WEEK = 14850;
+
+var TYPES = ["retail", "industrial", "residential"];
+var AGE_GROUPS = ["0–30 days", "31–60 days", "61–90 days", "90+ days"];
+var RENEWALS = ["No word", "Notice received", "In talks", "Renewed"];
+var INS_STATUSES = ["Lapsed", "Missing", "Below limit", "Ends within 30 days"]; // worst first
+
+/* ---------- Dates ----------
+   A day is a whole number of days since 1970, so clocks and time zones never shift it.
+   Rent falls due on the 1st and is late from the 2nd. Leases end on the last day of a month.
+   Everything is worked out from today's date when the page loads. */
+function dayOf(y, m, d) { return Date.UTC(y, m, d) / 864e5; } // m may run past 11 or below 0
+var TODAY = (function (d) { return dayOf(d.getFullYear(), d.getMonth(), d.getDate()); })(new Date());
+function monthOf(day) { var d = new Date(day * 864e5); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; }
+/* monthsBack 0 = the latest rent that is already late. On the 1st that is still last month's. */
+function dueDay(monthsBack) { var x = monthOf(TODAY - 1); return dayOf(x.y, x.m - monthsBack, 1); }
+function age(c) { return TODAY - dueDay(c.monthsBack); }
+/* leaseMonths 0 = ends on the last day of this month. */
+function leaseEnd(t) { var x = monthOf(TODAY); return dayOf(x.y, x.m + t.leaseMonths + 1, 0); }
+function leaseDays(t) { return leaseEnd(t) - TODAY; }
+function lastPayment(t) {
+  // Paid the newest month that isn't wholly unpaid, a few days after it fell due (and never after yesterday).
+  var p = 0;
+  while (t.charges.some(function (c) { return c.monthsBack === p && c.amount === t.rent; })) p++;
+  return Math.min(dueDay(p) + t.paidDay - 1, TODAY - 1);
+}
+
+function ageGroup(days) { return days <= 30 ? 0 : days <= 60 ? 1 : days <= 90 ? 2 : 3; }
+function sum(list, fn) { return list.reduce(function (t, x) { return t + fn(x); }, 0); }
+
+function buildModel() {
+  var rnd = makeRandom(20261203);
+  function int(lo, hi) { return lo + Math.floor(rnd() * (hi - lo + 1)); }
+  function pick(list) { return list[int(0, list.length - 1)]; }
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) { var j = int(0, i), x = list[i]; list[i] = list[j]; list[j] = x; }
+    return list;
+  }
+  function round(n, step) { return Math.round(n / step) * step; }
+
+  /* Units */
+  var units = [];
+  PROPERTIES.forEach(function (p) {
+    for (var i = 0; i < p[2]; i++) {
+      var number = p[1] === "residential" ? String((Math.floor(i / 8) + 1) * 100 + (i % 8) + 1)
+        : p[1] === "retail" ? String(i + 1) : String.fromCharCode(65 + i);
+      units.push({ property: p[0], type: p[1], unit: number, occupied: true });
+    }
+  });
+  var anchor = units[0];
+  TYPES.forEach(function (type) {
+    var pool = shuffle(units.filter(function (u) { return u.type === type && u !== anchor; }));
+    pool.slice(0, VACANT[type]).forEach(function (u) { u.occupied = false; });
+  });
+  var tenants = units.filter(function (u) { return u.occupied; });
+
+  /* Names, size, rent */
+  var people = [];
+  FIRST.forEach(function (f) { LAST.forEach(function (l) { people.push(f + " " + l); }); });
+  shuffle(people);
+  var r = 0, n = 0, p = 0;
+  tenants.forEach(function (t) {
+    if (t === anchor) {
+      t.tenant = ANCHOR; t.sqft = 9800; t.rent = 18600;
+    } else if (t.type === "retail") {
+      t.tenant = RETAIL_WORDS[r] + " " + RETAIL_TRADES[r % RETAIL_TRADES.length]; r++;
+      t.sqft = round(int(1200, 4200), 50); t.rent = round(t.sqft * (2.2 + rnd() * 0.8), 25);
+    } else if (t.type === "industrial") {
+      t.tenant = INDUSTRIAL_WORDS[n] + " " + INDUSTRIAL_TRADES[n % INDUSTRIAL_TRADES.length]; n++;
+      t.sqft = round(int(6000, 20000), 100); t.rent = round(t.sqft * (0.85 + rnd() * 0.3), 25);
+    } else {
+      t.tenant = people[p++]; t.sqft = null; t.rent = round(int(1250, 2450), 5);
+    }
+    t.charges = []; t.paidDay = int(1, 9);
+  });
+
+  /* Takes n tenants of a type that have not been used for this purpose yet. */
+  function taker() {
+    var used = [anchor];
+    return function (type, count) {
+      var got = shuffle(tenants.filter(function (t) { return t.type === type && used.indexOf(t) < 0; })).slice(0, count);
+      used = used.concat(got);
+      return got;
+    };
+  }
+
+  /* Late rent: 3 tenants in two age groups (one is the big retail tenant), 29 in one. */
+  var take = taker();
+  // monthsBack: 0 = this month's rent, 1 = last month's, ...
+  anchor.charges = [{ monthsBack: 1, amount: 18600 }, { monthsBack: 0, amount: 18600 }];
+  var two = take("residential", 2);
+  two[0].charges = [{ monthsBack: 1, amount: two[0].rent }, { monthsBack: 0, amount: two[0].rent }];
+  two[1].charges = [{ monthsBack: 3, amount: two[1].rent }, { monthsBack: 2, amount: two[1].rent }];
+  var months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4];
+  var single = shuffle(take("retail", 7).concat(take("industrial", 3), take("residential", 19)));
+  single.forEach(function (t, i) {
+    var full = t.type === "residential" && rnd() < 0.6;
+    var share = full ? 1 : t.type === "residential" ? 0.4 + rnd() * 0.45 : 0.25 + rnd() * 0.35;
+    t.charges = [{ monthsBack: months[i], amount: full ? t.rent : round(t.rent * share, 5) }];
+  });
+
+  /* Leases (months ahead, 0 = this month): 30 end in the next 3 months, 14 more commercial ones within 12. */
+  take = taker();
+  var soon = shuffle([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
+  tenants.forEach(function (t) {
+    t.leaseMonths = t.type === "residential" ? int(4, 14) : int(13, 79);
+    t.renewal = "No word";
+  });
+  anchor.leaseMonths = 37;
+  take("retail", 1)[0].leaseMonths = 0; // the soonest one, with no word
+  take("retail", 4).concat(take("industrial", 3), take("residential", 22)).forEach(function (t, i) {
+    t.leaseMonths = soon[i];
+    t.renewal = pick(["No word", "No word", "Notice received", "In talks", "In talks", "Renewed"]);
+  });
+  take("retail", 9).concat(take("industrial", 5)).forEach(function (t, i) {
+    t.leaseMonths = 3 + Math.floor(i * 9 / 14);
+    t.renewal = pick(["No word", "No word", "No word", "In talks", "Renewed"]);
+  });
+
+  /* Insurance: everyone has a policy; 16 have a problem. */
+  take = taker();
+  tenants.forEach(function (t) {
+    var home = t.type === "residential", need = home ? 100000 : t.type === "retail" ? 1000000 : 2000000;
+    t.policy = {
+      kind: home ? "Renters" : "General liability", carrier: pick(CARRIERS), end: int(34, 360),
+      required: need, actual: rnd() < 0.7 ? need : home ? 300000 : need + 1000000
+    };
+  });
+  var lapsed = [-41, -19, -11, -3], ending = [2, 5, 9, 13, 17, 22, 26, 30];
+  take("retail", 2).concat(take("industrial", 1), take("residential", 1)).forEach(function (t, i) { t.policy.end = lapsed[i]; });
+  take("retail", 1).concat(take("residential", 2)).forEach(function (t) { t.policy.carrier = null; t.policy.end = null; t.policy.actual = null; });
+  take("retail", 1).forEach(function (t) { t.policy.actual = 500000; });
+  shuffle(take("retail", 3).concat(take("industrial", 2), take("residential", 3))).forEach(function (t, i) { t.policy.end = ending[i]; });
+
+  return { properties: PROPERTIES.length, units: units, tenants: tenants };
+}
+
+/* ---------- Sums and lists: cards and lists both come from these ---------- */
+function owed(t) { return sum(t.charges, function (c) { return c.amount; }); }
+function daysLate(t) { return Math.max.apply(null, t.charges.map(age)); }
+
+function lateRows(m, type) {
+  return m.tenants.filter(function (t) { return t.charges.length && (!type || t.type === type); })
+    .sort(function (a, b) { return owed(b) - owed(a); });
+}
+function ageTotals(rows) {
+  var totals = [0, 0, 0, 0];
+  rows.forEach(function (t) { t.charges.forEach(function (c) { totals[ageGroup(age(c))] += c.amount; }); });
+  return totals;
+}
+/* soon: ending within 90 days and not renewed (the rent at stake). renewed: ending within 90 days, renewed.
+   later: commercial, 91 days to 12 months, any status. */
+function leaseRows(m, type) {
+  var rows = m.tenants.filter(function (t) {
+    var d = leaseDays(t);
+    return (!type || t.type === type) && d >= 0 && d <= (t.type === "residential" ? 90 : 365);
+  }).sort(function (a, b) { return leaseDays(a) - leaseDays(b); });
+  return {
+    soon: rows.filter(function (t) { return leaseDays(t) <= 90 && t.renewal !== "Renewed"; }),
+    renewed: rows.filter(function (t) { return leaseDays(t) <= 90 && t.renewal === "Renewed"; }),
+    later: rows.filter(function (t) { return leaseDays(t) > 90; })
+  };
+}
+function insStatus(t) {
+  var q = t.policy;
+  if (q.end === null) return "Missing";
+  if (q.end < 0) return "Lapsed";
+  if (q.actual < q.required) return "Below limit";
+  if (q.end <= 30) return "Ends within 30 days";
+  return null; // fine
+}
+function insRows(m, status) {
+  return m.tenants.filter(function (t) { var s = insStatus(t); return s && (!status || s === status); })
+    .sort(function (a, b) {
+      return INS_STATUSES.indexOf(insStatus(a)) - INS_STATUSES.indexOf(insStatus(b)) || (a.policy.end || 0) - (b.policy.end || 0);
+    });
+}
+function summarize(m) {
+  var late = lateRows(m), groups = ageTotals(late), leases = leaseRows(m), soon = leases.soon;
+  var billed = sum(m.tenants, function (t) { return t.rent; });
+  var total = sum(late, owed);
+  var lastWeek = sum(late, function (t) {
+    return sum(t.charges, function (c) { return age(c) - 7 >= 1 ? c.amount : 0; }); // already late 7 days ago
+  }) + PAID_SINCE_LAST_WEEK;
+  var ins = {};
+  INS_STATUSES.forEach(function (s) { ins[s] = insRows(m, s).length; });
+  return {
+    billed: billed, collected: billed - groups[0],
+    units: m.units.length, occupied: m.tenants.length,
+    late: total, lateCount: late.length, lateChange: total - lastWeek, groups: groups,
+    leaseCount: soon.length, renewedCount: leases.renewed.length, leaseRent: sum(soon, function (t) { return t.rent; }),
+    ins: ins, insCount: insRows(m).length
+  };
+}
+
+/* ---------- Text helpers ---------- */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+function money(n) { return "$" + n.toLocaleString("en-US"); }
+function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function date(day) {
+  return new Date(day * 864e5).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+}
+function tag(text) {
+  var tone = text === "Renewed" ? "good" : text === "In talks" ? "" : "bad";
+  return '<span class="tag ' + tone + '">' + text + "</span>";
+}
+function dayWord(n) { return n === 1 ? "1 day" : n + " days"; }
+function inDays(n) { return n === 0 ? "today" : "in " + dayWord(n); }
+
+/* ---------- Screens ---------- */
+function homeHTML(m) {
+  var s = summarize(m);
+  var pct = function (a, b) { return Math.round(a / b * 100) + "%"; };
+  var change = s.lateChange === 0 ? "No change since last week"
+    : (s.lateChange < 0 ? "Down " : "Up ") + money(Math.abs(s.lateChange)) + " since last week";
+  var colors = ["--age0", "--age1", "--age2", "--age3"];
+  var bar = s.groups.map(function (g, i) {
+    return '<span style="flex:' + g + ' 1 0;background:var(' + colors[i] + ')"></span>';
+  }).join("");
+  var key = s.groups.map(function (g, i) {
+    return '<span class="swatch" style="background:var(' + colors[i] + ')"></span><span>' + AGE_GROUPS[i] +
+      '</span><span class="amt">' + money(g) + "</span>";
+  }).join("");
+  var counts = ["Lapsed", "Ends within 30 days", "Missing", "Below limit"].map(function (name) {
+    return '<span class="n" data-count="' + name + '">' + s.ins[name] + "</span><span>" + (s.ins[name] === 1 ? name : name.replace("Ends", "End")).toLowerCase() + "</span>";
+  }).join("");
+  function card(id, title, body) {
+    return '<a class="card" id="card-' + id + '" href="#' + id + '"><div class="top"><h2>' + title +
+      '</h2><span class="open">See list <span aria-hidden="true">›</span></span></div>' + body + "</a>";
+  }
+  function number(label, value, note) {
+    return '<div class="number"><p class="label">' + label + '</p><p class="value">' + value + '</p><p class="note">' + note + "</p></div>";
+  }
+  return '<h1 tabindex="-1">Your portfolio</h1><p class="muted">Updated 6:00 AM today</p>' +
+    '<div class="numbers">' +
+    number("Rent collected this month", money(s.collected), "of " + money(s.billed) + " billed (" + pct(s.collected, s.billed) + ")") +
+    number("Occupancy", pct(s.occupied, s.units), s.occupied + " of " + s.units + " units") +
+    number("Total late", money(s.late), plural(s.lateCount, "tenant")) +
+    '</div><div class="cards">' +
+    card("late", "Late rent",
+      '<p class="big bad">' + money(s.late) + '</p><p>owed by <span data-count="late">' + s.lateCount + "</span> tenants</p>" +
+      '<p class="' + (s.lateChange > 0 ? "bad" : "good") + '">' + change + "</p>" +
+      '<div class="bar" aria-hidden="true">' + bar + '</div><div class="age-key">' + key + "</div>") +
+    card("leases", "Leases coming up",
+      '<p class="big"><span data-count="leases">' + s.leaseCount + "</span></p><p>leases end in the next 90 days, not yet renewed</p>" +
+      '<p class="big">' + money(s.leaseRent) + "</p><p>monthly rent at stake</p>" +
+      (s.renewedCount ? '<p class="good renewed">Plus <span data-count="renewed">' + s.renewedCount + "</span> already renewed</p>" : "")) +
+    card("insurance", "Insurance",
+      '<p class="big bad"><span data-count="insurance">' + s.insCount + "</span></p><p>policies need attention</p>" +
+      '<div class="counts">' + counts + "</div>") +
+    "</div>";
+}
+
+/* Columns: [heading, class, function giving the cell's HTML (null = nothing to show)] */
+function table(label, cols, rows) {
+  if (!rows.length) return '<p class="empty">None.</p>';
+  return '<table role="table" aria-label="' + label + '"><thead role="rowgroup"><tr role="row">' +
+    cols.map(function (c) { return '<th role="columnheader" scope="col" class="' + c[1] + '">' + c[0] + "</th>"; }).join("") +
+    '</tr></thead><tbody role="rowgroup">' +
+    rows.map(function (t) {
+      return '<tr role="row" class="row">' + cols.map(function (c) {
+        var html = c[2](t);
+        return '<td role="cell" class="' + c[1] + (html === null ? " none" : "") + '" data-label="' + c[0] + '"><span>' + (html === null ? "" : html) + "</span></td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody></table>";
+}
+var TENANT_COLS = [
+  ["Tenant", "tenant", function (t) { return esc(t.tenant); }],
+  ["Property", "property", function (t) { return esc(t.property); }],
+  ["Unit", "unit", function (t) { return "Unit " + t.unit; }]
+];
+
+function lateHTML(m, type) {
+  var rows = lateRows(m, type);
+  var cols = TENANT_COLS.concat([
+    ["Amount", "lead num", function (t) { return money(owed(t)); }],
+    ["Days late", "", function (t) {
+      var split = t.charges.length > 1 ? '<span class="sub">' + t.charges.map(function (c) {
+        return money(c.amount) + " at " + AGE_GROUPS[ageGroup(age(c))];
+      }).join("<br>") + "</span>" : "";
+      return dayWord(daysLate(t)) + split;
+    }],
+    ["Last payment", "date", function (t) { return date(lastPayment(t)); }]
+  ]);
+  return '<p class="summary"><b>' + money(sum(rows, owed)) + "</b> owed by <b>" + plural(rows.length, "tenant") +
+    '</b>. <span class="muted">Largest amount first.</span></p>' + table("Late rent", cols, rows);
+}
+
+function leasesHTML(m, type) {
+  var rows = leaseRows(m, type);
+  var cols = TENANT_COLS.concat([
+    ["End date", "lead date", function (t) { return date(leaseEnd(t)) + '<span class="sub">' + inDays(leaseDays(t)) + "</span>"; }],
+    ["Monthly rent", "num", function (t) { return money(t.rent); }],
+    ["Square feet", "num", function (t) { return t.sqft === null ? null : t.sqft.toLocaleString("en-US"); }],
+    ["Renewal", "", function (t) { return tag(t.renewal); }]
+  ]);
+  function section(id, title, note, list) {
+    return '<section id="' + id + '"><div class="section-head"><h2>' + title + '</h2><p class="muted">' + plural(list.length, "lease") + ", " +
+      money(sum(list, function (t) { return t.rent; })) + " a month" + note + ". Soonest first.</p></div>" + table(title, cols, list) + "</section>";
+  }
+  var html = section("soon", "Ending in the next 90 days", " at stake", rows.soon);
+  if (rows.renewed.length) html += section("renewed", "Already renewed, ending in the next 90 days", "", rows.renewed);
+  if (type !== "residential") html += section("later", "After 90 days, up to 12 months (commercial only)", "", rows.later);
+  return html;
+}
+
+function insuranceHTML(m, status) {
+  var rows = insRows(m, status);
+  var limit = function (n) { return n === null ? "None" : money(n); };
+  var cols = TENANT_COLS.concat([
+    ["Policy type", "", function (t) { return t.policy.kind; }],
+    ["Carrier", "", function (t) { return t.policy.carrier === null ? "None on file" : t.policy.carrier; }],
+    ["End date", "date", function (t) { return t.policy.end === null ? "None on file" : date(TODAY + t.policy.end); }],
+    ["Required limit", "num", function (t) { return limit(t.policy.required); }],
+    ["Actual limit", "num", function (t) { return limit(t.policy.actual); }],
+    ["Status", "lead", function (t) { return tag(insStatus(t)); }]
+  ]);
+  return '<p class="summary"><b>' + (rows.length === 1 ? "1 policy needs" : rows.length + " policies need") +
+    ' attention</b>. <span class="muted">Worst first.</span></p>' + table("Insurance", cols, rows);
+}
+
+var SCREENS = {
+  late: { title: "Late rent", html: lateHTML, filters: TYPES },
+  leases: { title: "Leases coming up", html: leasesHTML, filters: TYPES },
+  insurance: { title: "Insurance", html: insuranceHTML, filters: INS_STATUSES }
+};
+</script>
+
+<!-- Part 2: shows the screens and handles taps. -->
+<script>
+"use strict";
+(function () {
+  var app = document.getElementById("app"), model = buildModel(), current = null;
+
+  function show() {
+    var from = current, id = location.hash.slice(1);
+    current = SCREENS[id] ? id : "home";
+    if (current === "home") {
+      app.innerHTML = homeHTML(model);
+      document.title = "Your portfolio";
+      // Coming back: return to the card that was opened.
+      var card = from && document.getElementById("card-" + from);
+      if (card) card.focus(); else window.scrollTo(0, 0);
+      return;
+    }
+    var screen = SCREENS[id];
+    document.title = screen.title;
+    app.innerHTML = '<a class="back" href="#"><span aria-hidden="true">‹&nbsp;</span>Back</a><h1 tabindex="-1">' + screen.title + "</h1>" +
+      '<div class="filters" role="group" aria-label="Filter">' +
+      [""].concat(screen.filters).map(function (f) {
+        return '<button type="button" data-filter="' + f + '" aria-pressed="' + (f === "") + '">' + (f ? cap(f) : "All") + "</button>";
+      }).join("") + '</div><div id="list" aria-live="polite">' + screen.html(model, "") + "</div>";
+    app.querySelector(".filters").addEventListener("click", function (e) {
+      var button = e.target.closest("button");
+      if (!button) return;
+      this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === button); });
+      document.getElementById("list").innerHTML = screen.html(model, button.dataset.filter);
+    });
+    app.querySelector(".back").addEventListener("click", function (e) {
+      e.preventDefault();
+      // Came from home: use the browser's own back, so the phone's back button stays in step.
+      if (from === "home") history.back(); else location.hash = "";
+    });
+    window.scrollTo(0, 0);
+    app.querySelector("h1").focus({ preventScroll: true });
+  }
+
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
