@@ -8,6 +8,7 @@ Eldo works with owner-run small and mid-size businesses whose staff enter the sa
 
 - [Full site in Markdown](https://eldo.network/index.md): services, who it's for, how it starts, about, and how to get a quote
 - [Homepage](https://eldo.network/)
+- [About Joseph Schwartz](https://eldo.network/about): the founder's background and past work
 - [Terms of use](https://eldo.network/terms)
 - [Privacy notice](https://eldo.network/privacy)
 

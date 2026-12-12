@@ -84,9 +84,11 @@ You'll get a reply with a scope and a fixed price, usually within two business d
 
 ## Who's behind it
 
-Eldo was founded by Joseph Schwartz. He has spent fifteen years building the systems behind the scenes, for universities including UCLA and Caltech, city governments, large enterprises, and a startup he co-founded. At one of those enterprises, he automated the work of a 12-person consulting team, before today's AI tools, and cut its cost from about $1 million a quarter to about $50,000 in two months.
+Eldo was founded by Joseph Schwartz. He has spent fifteen years building the systems behind the scenes, for universities including UCLA and Caltech, city governments, large enterprises, and a startup he co-founded.
 
 Eldo brings the same work to owner-run businesses, without the big-company price.
+
+More about Joseph's background and past work: https://eldo.network/about
 
 ## Contact
 

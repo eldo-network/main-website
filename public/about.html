@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Joseph Schwartz · Eldo</title>
+  <meta name="description" content="Joseph Schwartz, founder of Eldo: over fifteen years building data and mapping systems for Caltech, two city governments, two Fortune 500 companies and a startup he co-founded." />
+  <meta name="theme-color" content="#faf8f3" />
+  <link rel="canonical" href="https://eldo.network/about" />
+  <meta property="og:title" content="About Joseph Schwartz · Eldo" />
+  <meta property="og:description" content="Over fifteen years building data and mapping systems for Caltech, two city governments, two Fortune 500 companies and a startup he co-founded." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://eldo.network/about" />
+  <meta property="og:image" content="https://eldo.network/images/joseph-schwartz.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b08a3e'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f3; --surface: #ffffff; --band: #f1ede4;
+      --ink: #1b2a3a; --muted: #4a5663; --line: #e3ddd1; --line-strong: #c9c1b2;
+      --accent: #2f5d50; --on-accent: #ffffff; --accent-2: #9a3f22; --detail: #b08a3e;
+      --shadow: 0 1px 2px rgba(27,42,58,.05), 0 8px 24px rgba(27,42,58,.06);
+      --head-font: 'Newsreader', Georgia, serif; --head-weight: 500; --head-tracking: -0.01em;
+      --body-font: 'Public Sans', system-ui, sans-serif;
+      --maxw: 1040px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body-font); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--head-font); font-weight: var(--head-weight); color: var(--ink); letter-spacing: var(--head-tracking); margin: 0; }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); line-height: 1.15; }
+    h3 { font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    .muted { color: var(--muted); }
+    .label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    section { padding: 72px 0; }
+    .rule-top { border-top: 1px solid var(--line); }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--head-font); font-weight: 600; font-size: 1.2rem; }
+    .brand-mark { width: 14px; height: 14px; border-radius: 3px; background: var(--detail); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 1rem; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a.hide-sm { display: none; }
+    @media (min-width: 760px) { .nav-links a.hide-sm { display: inline; } }
+
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero { padding: 32px 0 64px; }
+    .hero-grid { display: grid; gap: 40px; align-items: start; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.6fr 1fr; gap: 56px; } }
+    .hero .sub { margin-top: 10px; font-size: 1.1rem; color: var(--muted); }
+    .hero .summary { margin-top: 24px; font-size: 1.2rem; max-width: 36em; }
+    .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .photo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); max-width: 340px; margin: 0; }
+    .photo-img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 899px) { .photo { order: -1; max-width: 200px; padding: 10px; } }
+
+    .glance { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .glance { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    @media (min-width: 980px) { .glance { grid-template-columns: repeat(4, 1fr); } }
+    .glance div { border-top: 2px solid var(--detail); padding-top: 14px; }
+    .glance strong { display: block; font-family: var(--head-font); font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+    .glance span { color: var(--muted); font-size: 1rem; }
+
+    .narrow { max-width: 720px; }
+    .narrow p { margin-top: 18px; font-size: 1.15rem; }
+
+    /* One timeline for the whole career: no per-job years */
+    .career { position: relative; margin-top: 36px; padding-left: 36px; }
+    .career::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; background: var(--line-strong); }
+    .span-label { position: relative; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .span-label::before { content: ""; position: absolute; left: -36px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+    .jobs { list-style: none; margin: 0; padding: 0; }
+    .job { position: relative; padding: 26px 0; border-top: 1px solid var(--line); max-width: 780px; }
+    .job:first-child { border-top: 0; }
+    .job::before { content: ""; position: absolute; left: -33px; top: 34px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--detail); }
+    .job h3 { font-family: var(--body-font); font-size: 1.2rem; font-weight: 600; letter-spacing: 0; }
+    .job .title { color: var(--muted); }
+    .job ul { margin: 12px 0 0; padding-left: 1.15em; }
+    .job li { margin-top: 6px; }
+    .fig { color: var(--accent); font-weight: 600; }
+
+    .two { display: grid; gap: 40px; }
+    @media (min-width: 820px) { .two { grid-template-columns: 1fr 1fr; gap: 64px; } }
+    .tools { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+    .tools li { padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.95rem; }
+    .plain { margin: 16px 0 0; padding-left: 1.15em; }
+    .plain li { margin-top: 8px; }
+
+    .contact { text-align: center; }
+    .contact p { margin-top: 16px; color: var(--muted); font-size: 1.15rem; }
+    .contact .actions { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    #copied { margin-top: 12px; font-size: 0.95rem; color: var(--accent); min-height: 1.5em; }
+
+    footer { padding: 32px 0; font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); margin-left: 20px; }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand"><span class="brand-mark"></span>Eldo</a>
+      <div class="nav-links">
+        <a href="/" class="hide-sm">Home</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="#contact" class="btn btn-ghost" style="padding:10px 18px">Get in touch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label">About</p>
+          <h1 style="margin-top:14px">Joseph Schwartz</h1>
+          <p class="sub">Founder, Eldo Network LLC · Long Beach, California</p>
+          <p class="summary">I've spent over fifteen years building the systems organizations run on, for Caltech, two city governments, two Fortune 500 companies and a startup I co-founded. The job has always been the same: take information scattered across systems, make it trustworthy, and put it in front of the people who need it. Eldo brings that work, and the modern AI tools I use every day, to owner-run businesses that have the same problems but no data team.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Let%27s%20talk">Email me</a>
+            <a class="btn btn-ghost" href="#experience">See experience</a>
+          </div>
+        </div>
+        <figure class="photo">
+          <img class="photo-img" src="/images/joseph-schwartz.jpg" alt="Joseph Schwartz" width="800" height="1000" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="rule-top" style="padding-top:48px;padding-bottom:48px">
+      <div class="wrap">
+        <div class="glance">
+          <div><strong>Over 15 years</strong><span>building data and mapping systems</span></div>
+          <div><strong>Public and private</strong><span>Caltech, two cities, two Fortune 500 companies, a startup</span></div>
+          <div><strong>Often the only one</strong><span>A city's only GIS administrator; a startup's CTO with no team for its first two years</span></div>
+          <div><strong>AI from day one</strong><span>Using modern AI tools since the day they came out in 2022</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="wrap">
+        <div class="narrow">
+          <h2>Always building.</h2>
+          <p>I built my first computer when I was 12, and I've been teaching myself technology ever since. I love systems engineering and automation: figuring out how something works, then making it run on its own.</p>
+          <p>I learned machine learning building a startup's recommendation system, and I started using modern AI tools the day they came out in 2022. I keep pushing them to see what they can solve, and I bring what works to the businesses I help: less busywork, faster answers, and systems you can still check. AI is a tool, not the pitch. If a simple fix does the job, that's what you get.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="rule-top">
+      <div class="wrap">
+        <h2>Experience.</h2>
+        <div class="career">
+          <p class="span-label">Today</p>
+          <ol class="jobs">
+
+            <li class="job">
+              <h3>Eldo Network LLC</h3>
+              <span class="title">Founder</span>
+              <ul>
+                <li>Builds dashboards, connected systems and automation for owner-run businesses, at a fixed price agreed before work starts.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>FeedMe</h3>
+              <span class="title">Co-founder and CTO</span>
+              <ul>
+                <li>Launched a live consumer app on both the Apple App Store and Google Play.</li>
+                <li>Built the system that recommends dishes to each person, matching their tastes, diet and allergies in under a second, across about 600,000 US restaurants.</li>
+                <li>Built dozens of data models that turn messy restaurant menus into clean ingredient, dietary and allergen data, and tested every one against checked data before it went live.</li>
+                <li>Learned machine learning on the job, and took the system through three generations as AI tools improved, each one cheaper, faster or more accurate.</li>
+                <li>Ran the company's technology, including security, as CTO for four and a half years, the first half with no team.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>Cognizant</h3>
+              <span class="title">Senior Manager, Security Data Engineering</span>
+              <ul>
+                <li>Led data engineering for corporate security analytics: the data warehouse, the daily data loads and the systems they run on.</li>
+                <li>Built a framework that pulls data every day from dozens of systems into one place, for executive-level security metrics.</li>
+                <li>Automated the work of a 12-person outside consulting team in about two months, before today's AI tools.</li>
+                <li>Led the move of the whole platform from Amazon's cloud to Microsoft's.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>City of Long Beach</h3>
+              <span class="title">Data Engineer</span>
+              <ul>
+                <li>Hired as technical lead for the city's mapping program just as the pandemic hit. Within two weeks, the job became building the city's COVID-19 reporting from scratch.</li>
+                <li>Built the system that pulled sensitive data from city, county, state and vendor sources into public and internal dashboards. City leadership and the city's own Health Department used them to make public health decisions.</li>
+                <li>Automated the reports the state required, through months of constantly changing data.</li>
+                <li>Taught three analysts with no database experience to write their own queries, so they could build dashboards themselves.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>City of Garden Grove</h3>
+              <span class="title">GIS &amp; Data Engineer</span>
+              <ul>
+                <li>Took over a mapping program that had gone without anyone in charge for nearly five years. It was slow, and many city staff had stopped using it. I was the city's only GIS administrator, for every department.</li>
+                <li>Turned it into something clean and flexible: maps used in the field by police, fire, public works and housing, self-service maps for the public, and an open data portal.</li>
+                <li>Set up the police dispatch address system, checking and moving all the existing address data into it.</li>
+                <li>Built a new database and moved all of Public Works' asset records into it, including storm drain, sewer and water, with checks that kept data in step across the city's systems.</li>
+                <li>Converted the city's fiber lines from CAD drawings into map layers.</li>
+                <li>Moved the city's main mapping systems to open-source software, which was easier for staff to use and far less work to maintain. Kept the Esri servers that police and water still relied on running.</li>
+                <li>Ran about six major projects a year as technical lead and project manager, owning budget and schedule. Trained managers across the city, and presented the city's work to other cities and counties at regional GIS and municipal IT groups.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>Sempra Energy</h3>
+              <span class="title">Data &amp; Systems Analyst</span>
+              <ul>
+                <li>Cleaned up the high-pressure gas pipeline records by matching old engineering drawings to the map, and checked the mapping team's daily edits.</li>
+                <li>Mapped the areas where a pipeline problem would put people, homes and businesses at risk, and automated the risk maps and compliance reports the state regulator requires.</li>
+                <li>Wrote scripts that found mismatches between separate databases before pipeline data moved into a new system.</li>
+                <li>Built automated address checking that verified millions of addresses.</li>
+                <li>Tested, documented and supported the company's mapping applications, and trained the people who used them.</li>
+              </ul>
+            </li>
+
+            <li class="job">
+              <h3>California Institute of Technology (Caltech)</h3>
+              <span class="title">GIS Analyst</span>
+              <ul>
+                <li>Designed and launched a campus-wide online map of buildings, infrastructure and assets, built from aerial photos, engineering and architectural drawings and survey data.</li>
+                <li>Drew the campus base map and catalogued legacy engineering documents.</li>
+              </ul>
+            </li>
+
+          </ol>
+          <p class="span-label">2011</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="wrap two">
+        <div>
+          <h2>Education.</h2>
+          <p style="margin-top:16px"><strong>UCLA</strong></p>
+          <p class="muted">B.A., Geography and Environmental Studies, minor in Geospatial Information Systems and Technologies</p>
+        </div>
+        <div>
+          <h2>Tools I work in.</h2>
+          <ul class="tools">
+            <li>Modern AI models</li><li>Machine learning</li>
+            <li>Microsoft Azure</li><li>Amazon Web Services</li><li>Google Cloud</li>
+            <li>Power BI</li><li>Tableau</li><li>Snowflake</li><li>BigQuery</li>
+            <li>PostgreSQL</li><li>Python</li><li>SQL</li><li>Esri GIS</li><li>PostGIS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="wrap two">
+        <div>
+          <h2>How I work.</h2>
+        </div>
+        <ul class="plain">
+          <li><strong>A fixed price</strong>, agreed before work starts.</li>
+          <li><strong>Start small.</strong> The first piece has to prove itself before anything bigger.</li>
+          <li><strong>You own what I build.</strong> It runs in your own account, with no licenses or per-user fees.</li>
+          <li><strong>Plain updates at each milestone</strong>, so you always know where things stand.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact rule-top">
+      <div class="wrap">
+        <h2>Tell me what your office does by hand.</h2>
+        <p>Email me and I'll reply myself.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Let%27s%20talk">Email me</a>
+          <button class="btn btn-ghost" onclick="copyEmail()">joseph@eldo.network</button>
+        </div>
+        <div id="copied" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Eldo Network LLC</span>
+      <span><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyEmail() {
+      const done = () => { document.getElementById('copied').textContent = 'Copied.'; };
+      try { navigator.clipboard.writeText('joseph@eldo.network').then(done, done); } catch (e) { done(); }
+    }
+  </script>
+</body>
+</html>
