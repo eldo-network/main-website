@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eldo for business · Modern tools for owner-run businesses</title>
+  <meta name="description" content="Eldo builds modern tools around what you already have, so all your information is in one place and you can focus on what you do best." />
+  <meta name="theme-color" content="#faf8f3" />
+  <meta property="og:title" content="Eldo for business · Modern tools for owner-run businesses" />
+  <meta property="og:description" content="Eldo builds modern tools around what you already have, so all your information is in one place and you can focus on what you do best." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eldo.network/business" />
+  <link rel="canonical" href="https://eldo.network/business" />
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Eldo, Markdown version" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Eldo, plain-text summary" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Eldo",
+    "legalName": "Eldo Network LLC",
+    "url": "https://eldo.network/business",
+    "email": "joseph@eldo.network",
+    "description": "Eldo builds modern tools for owner-run businesses around what they already have, so all their information is in one place and the owner can focus on what they do best. Projects are scoped and priced up front; the first step is a free 30-minute conversation.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Long Beach", "addressRegion": "CA", "addressCountry": "US" },
+    "areaServed": { "@type": "Country", "name": "United States" },
+    "founder": { "@type": "Person", "name": "Joseph Schwartz" },
+    "serviceType": [
+      "Business process automation",
+      "Owner dashboards and reporting",
+      "Systems integration",
+      "Custom internal apps",
+      "Legacy software migration",
+      "Ongoing care and maintenance"
+    ],
+    "audience": { "@type": "BusinessAudience", "audienceType": "Owner-run small and mid-size businesses: property and family offices, health practices and clinics, contractors and home services, professional services" },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "joseph@eldo.network",
+      "availableLanguage": "English",
+      "description": "To get a quote, email what the business does and its size, the software and spreadsheets involved, the problem and what it costs in hours or dollars, the result wanted, and timing. The reply comes with a scope and a fixed price, usually within two business days."
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b08a3e'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f3; --surface: #ffffff; --band: #f1ede4;
+      --ink: #1b2a3a; --muted: #4a5663; --line: #e3ddd1; --line-strong: #c9c1b2;
+      --accent: #2f5d50; --on-accent: #ffffff; --accent-2: #9a3f22; --detail: #b08a3e;
+      --shadow: 0 1px 2px rgba(27,42,58,.05), 0 8px 24px rgba(27,42,58,.06);
+      --head-font: 'Newsreader', Georgia, serif; --head-weight: 500; --head-tracking: -0.01em;
+      --body-font: 'Public Sans', system-ui, sans-serif;
+      --maxw: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--body-font); font-size: 18px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--head-font); font-weight: var(--head-weight); color: var(--ink); letter-spacing: var(--head-tracking); margin: 0; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+    h3 { font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    .muted { color: var(--muted); }
+    .label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    section { padding: 88px 0; }
+    .rule-top { border-top: 1px solid var(--line); }
+
+    /* Nav */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--head-font); font-weight: 600; font-size: 1.2rem; }
+    .brand-mark { width: 14px; height: 14px; border-radius: 3px; background: var(--detail); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 1rem; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a.hide-sm { display: none; }
+    @media (min-width: 760px) { .nav-links a.hide-sm { display: inline; } }
+
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 40px 0 88px; }
+    .hero-grid { display: grid; gap: 48px; align-items: start; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; } }
+    .hero .lede { margin-top: 24px; font-size: 1.2rem; color: var(--muted); max-width: 36em; }
+    .hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Morning card */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 18px; }
+    .tab { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .card-head h3 { font-size: 1.1rem; }
+    .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .metric:first-child { border-top: 0; }
+    .metric span:first-child { color: var(--ink); }
+    .metric strong { font-family: var(--head-font); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .metric.flag strong { color: var(--accent-2); }
+    .card-foot { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
+
+    /* Two-column heading + body */
+    .split { display: grid; gap: 32px; }
+    @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+    .split .intro { margin-top: 16px; color: var(--muted); }
+
+    /* Lists with thin rules */
+    .ruled { list-style: none; margin: 0; padding: 0; }
+    .ruled li { padding: 20px 0; border-top: 1px solid var(--line); }
+    .ruled li:first-child { border-top: 0; padding-top: 0; }
+    .ruled h3 { font-family: var(--body-font); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; }
+    .ruled p { margin-top: 4px; color: var(--muted); }
+
+    /* What we build */
+    .build-grid { margin-top: 48px; display: grid; gap: 16px; }
+    @media (min-width: 700px) { .build-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .build-grid { grid-template-columns: repeat(3, 1fr); } }
+    .build { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+    .build p { margin-top: 10px; color: var(--muted); }
+    .own { margin-top: 40px; max-width: 46em; padding-left: 20px; border-left: 3px solid var(--detail); }
+    .own p { margin-top: 8px; color: var(--muted); }
+    @media (min-width: 1000px) { .build-grid.pricing-grid { grid-template-columns: 1fr 1fr; } }
+    .build .price { margin-top: 6px; font-family: var(--head-font); font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+    .pricing-notes { margin-top: 32px; max-width: 46em; display: grid; gap: 12px; color: var(--muted); }
+    .pricing-notes strong { color: var(--ink); font-weight: 600; }
+    .build .outcome { display: block; margin-bottom: 6px; color: var(--ink); font-weight: 600; }
+    .build.note { background: transparent; border-style: dashed; display: flex; align-items: center; }
+
+    /* Who it's for */
+    .who { background: var(--band); padding: 56px 0; }
+    .who-list { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+    .who-list li { padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 500; }
+    .who .tail { margin-top: 20px; color: var(--muted); }
+
+    /* Bigger */
+    .bigger-points { margin-top: 40px; display: grid; gap: 28px; }
+    @media (min-width: 800px) { .bigger-points { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+    .bigger-points div { border-top: 2px solid var(--detail); padding-top: 18px; }
+    .bigger-points p { margin-top: 8px; color: var(--muted); }
+
+    /* Steps */
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .steps li { position: relative; padding: 0 0 28px 56px; counter-increment: s; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-weight: 600; font-size: 1rem; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps h3 { font-family: var(--body-font); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; padding-top: 4px; }
+    .steps p { margin-top: 4px; color: var(--muted); }
+    .pull { margin-top: 20px; font-family: var(--head-font); font-size: 1.3rem; line-height: 1.4; color: var(--ink); }
+
+    /* About */
+    .about { max-width: 720px; }
+    .about p { margin-top: 20px; font-size: 1.15rem; }
+    .about .fig, .own .fig { color: var(--accent); font-weight: 600; }
+
+    /* Contact */
+    .contact { background: var(--band); text-align: center; }
+    .contact p { margin-top: 16px; color: var(--muted); font-size: 1.15rem; }
+    .contact .actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    #copied { margin-top: 12px; font-size: 0.95rem; color: var(--accent); min-height: 1.5em; }
+
+    footer { padding: 32px 0; font-size: 0.95rem; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); margin-left: 20px; }
+
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand"><span class="brand-mark"></span>Eldo</a>
+      <div class="nav-links">
+        <a href="#build" class="hide-sm">What we build</a>
+        <a href="#how" class="hide-sm">How it starts</a>
+        <a href="#pricing" class="hide-sm">Pricing</a>
+        <a href="#about" class="hide-sm">About</a>
+        <a href="#contact" class="btn btn-ghost" style="padding:10px 18px">Let's talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label">Modern tools for owner-run businesses</p>
+          <h1 style="margin-top:16px">Give your business the tools you've always wanted.</h1>
+          <p class="lede">Most businesses run on good people, a few spreadsheets and software that doesn't quite fit. Eldo builds modern tools around what you already have, so all your information is in one place and you can focus on what you do best.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Let%27s%20talk">Start a conversation</a>
+            <a class="btn btn-ghost" href="#how">See how it starts</a>
+          </div>
+        </div>
+
+        <div class="card" aria-live="polite">
+          <div class="card-head">
+            <h3>This morning</h3>
+            <span class="muted" style="font-size:0.9rem">updated 7:02 am</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Example business">
+            <button class="tab" role="tab" data-k="property" aria-selected="true">Property</button>
+            <button class="tab" role="tab" data-k="clinic" aria-selected="false">Clinic</button>
+            <button class="tab" role="tab" data-k="contractor" aria-selected="false">Contractor</button>
+            <button class="tab" role="tab" data-k="services" aria-selected="false">Services</button>
+          </div>
+          <div id="metrics"></div>
+          <p class="card-foot">An example. Pulled from the systems you already use. Nobody typed it in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUND FAMILIAR -->
+    <section class="rule-top">
+      <div class="wrap split">
+        <div>
+          <h2>Sound familiar?</h2>
+          <p class="intro">Your business works. It just takes more hands than it should, and you only see the full picture when someone runs a report.</p>
+        </div>
+        <ul class="ruled">
+          <li><h3>"We type the same thing into three places."</h3><p>Invoices, orders, appointments and forms copied by hand from one system to the next.</p></li>
+          <li><h3>"I have to be at my desk to know what's going on."</h3><p>The numbers you care about live in reports someone has to run.</p></li>
+          <li><h3>"Our software is older than some of our staff."</h3><p>It works, so nobody wants to replace it, but nobody loves it either.</p></li>
+          <li><h3>"We find out about problems after they cost us."</h3><p>A late payment, a lapsed policy or an expired contract turns up weeks too late.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WHAT WE BUILD -->
+    <section id="build" class="rule-top">
+      <div class="wrap">
+        <h2>What we build.</h2>
+        <p class="muted" style="margin-top:16px;max-width:38em">We keep what works and build around it. When something has to go, we replace it without stopping the business.</p>
+        <div class="build-grid">
+          <div class="build"><h3>A dashboard you check over coffee.</h3><p>The handful of numbers that tell you how the business is doing, up to date every morning, on your phone.</p></div>
+          <div class="build"><h3>The report that builds itself.</h3><p>The weekly or month-end report someone spends a day pulling together, ready before anyone asks.</p></div>
+          <div class="build"><h3>Your systems, finally talking to each other.</h3><p>Accounting, scheduling, inventory and spreadsheets brought together, so all your information is in one place and the numbers agree.</p></div>
+          <div class="build"><h3>Automated data entry.</h3><p>Stop copying orders, invoices and forms from one system into another. We set it up to happen on its own, and can add quality checks that catch mistakes along the way.</p></div>
+          <div class="build"><h3>A simple app for the thing you track in a spreadsheet.</h3><p>Built around how your team actually works, with the right people seeing the right things.</p></div>
+          <div class="build"><h3>Moving off old software without stopping work.</h3><p>When it's time to replace a system, we move you over in steps while the business keeps running.</p></div>
+          <div class="build note" style="grid-column:1/-1"><p style="margin:0">Not sure which of these you need? That's what the first conversation is for.</p></div>
+        </div>
+        <div class="own">
+          <h3>Own it instead of renting it.</h3>
+          <p>Dashboard software licenses for a small team can run <span class="fig">$50,000 to $100,000 a year</span>, before anyone connects the data. With Eldo you pay once for the build. It runs in your own account, often on systems you already pay for, and upkeep is there if you want it. The dashboards are yours to keep: no licenses, no per-user fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="who">
+      <div class="wrap">
+        <p class="label">Who we work with</p>
+        <ul class="who-list">
+          <li>Property and family offices</li>
+          <li>Health practices and clinics</li>
+          <li>Contractors and home services</li>
+          <li>Professional services</li>
+        </ul>
+        <p class="tail">And most businesses that run on more software than they'd like.</p>
+      </div>
+    </section>
+
+    <!-- WHEN IT'S BIGGER -->
+    <section>
+      <div class="wrap">
+        <div style="max-width:46em">
+          <h2>When it's bigger than a dashboard.</h2>
+          <p class="muted" style="margin-top:20px;font-size:1.15rem">Some problems are. Moving off a system the whole business depends on. Keeping patient, tenant or client records locked down. Information spread across locations, vendors and clouds. It's the kind of work Eldo's founder has done for city governments and a large enterprise, where security and scale weren't optional.</p>
+        </div>
+        <div class="bigger-points">
+          <div><h3>Your records stay protected.</h3><p>Sensitive information is locked down, and you decide who can see what.</p></div>
+          <div><h3>Nothing breaks when you grow.</h3><p>A second location or twice the volume doesn't mean starting over.</p></div>
+          <div><h3>You hold the keys.</h3><p>Everything runs in accounts you own. No licenses to renew, and your data stays yours.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT STARTS -->
+    <section id="how" class="rule-top">
+      <div class="wrap split">
+        <div>
+          <h2>How it starts.</h2>
+          <p class="pull">Small, on your own data, in your own environment. We only go bigger if the first piece proves itself.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>A free conversation.</h3><p>What does your office do by hand, and what does it cost you? 30 minutes, no pitch deck, no obligation.</p></li>
+          <li><h3>Start small.</h3><p>One view of your own numbers, built on the system you already have. Scoped and priced up front, so you can see the value before committing to more.</p></li>
+          <li><h3>A project, only if the first piece earns it.</h3><p>Built around the result you want, at a fixed price you agree to before work starts.</p></li>
+          <li><h3>Ongoing care, if you want it.</h3><p>We keep it running and make small changes as you go.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHERE IT PAYS -->
+    <section class="rule-top">
+      <div class="wrap split">
+        <div>
+          <h2>Where it pays for itself.</h2>
+        </div>
+        <ul class="ruled">
+          <li><h3>Hours back.</h3><p>Work your team does by hand every week.</p></li>
+          <li><h3>Paid sooner.</h3><p>Late invoices and missed renewals caught early.</p></li>
+          <li><h3>Fewer costly mistakes.</h3></li>
+          <li><h3>Room to grow without adding office staff.</h3></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="rule-top">
+      <div class="wrap">
+        <h2>What it costs.</h2>
+        <p class="muted" style="margin-top:16px;max-width:38em">A fixed price, agreed before work starts. You own what we build, it runs in your own account, and there are no licenses.</p>
+        <div class="build-grid pricing-grid">
+          <div class="build"><h3>One view.</h3><p class="price">From $10,000*</p><p><strong class="outcome">See your numbers.</strong> One system. The numbers you check most, on your phone. Up to 2 dashboards, view-only.</p></div>
+          <div class="build"><h3>Connected.</h3><p class="price">From $40,000*</p><p><strong class="outcome">Everything in one place.</strong> Up to 3 systems connected, so all your information is in one place. Up to 5 dashboards and up to 5 reports. Need to enter and update records too? Add an app for that, from $10,000 each.</p></div>
+          <div class="build"><h3>Whole business.</h3><p class="price">From $95,000*</p><p><strong class="outcome">Streamline your business.</strong> Up to 5 systems, up to 10 dashboards, reports, and alerts when a number needs your attention. Two simple apps to enter and update records (more from $10,000 each), training for your team, and the first 3 months of upkeep included.</p></div>
+          <div class="build note"><div><h3>Bigger or regulated work.</h3><p class="price">Let's talk.</p><p>Moving off a system the business depends on, health records, several locations.</p></div></div>
+        </div>
+        <div class="pricing-notes">
+          <p><strong>Start with One view.</strong> Move up to a bigger option within 90 days and the full One view price is credited.</p>
+          <p>A <strong>system</strong> is one place your data lives, such as your accounting, scheduling or property software, or a spreadsheet your team keeps up. A <strong>report</strong> is emailed to you on a schedule, or downloaded to Excel or PDF.</p>
+          <p>*Prices go up with messy data, more locations, sensitive records, or software that won't export. You'll know the exact price before you commit. Monthly upkeep is optional and priced with the build.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="rule-top">
+      <div class="wrap">
+        <div class="about">
+          <h2>Who's behind it.</h2>
+          <p>Eldo was founded by Joseph Schwartz. He has spent fifteen years building the systems behind the scenes, for universities including UCLA and Caltech, city governments, large enterprises, and a startup.</p>
+          <p>Eldo brings the same work to owner-run businesses, without the big-company price.</p>
+          <p><a href="/about">More about Joseph's background and past work</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Tell us what your office does by hand.</h2>
+        <p>30 minutes. If we can't help, we'll say so.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Let%27s%20talk">Email us</a>
+          <button class="btn btn-ghost" onclick="copyEmail()">joseph@eldo.network</button>
+        </div>
+        <div id="copied" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Eldo Network LLC</span>
+      <span><a href="/">Home</a><a href="/government">For government</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {
+      property: [["Rent collected this month","94%"],["Payments late","3",1],["Leases up in the next 60 days","5"],["Tenant insurance lapsed","2",1]],
+      clinic: [["Appointments today","38"],["No-shows this week","6",1],["Refills and reorders due","14"],["Unpaid claims over 30 days","$18,400",1]],
+      contractor: [["Jobs scheduled this week","23"],["Invoices past due","9",1],["Estimates awaiting a reply","6"],["Materials running low","4",1]],
+      services: [["Hours billed this week","312"],["Unpaid invoices","$42,750",1],["Projects over budget","2",1],["Proposals awaiting a reply","5"]]
+    };
+    const box = document.getElementById('metrics');
+    function show(k) {
+      box.innerHTML = DATA[k].map(([l, v, f]) => `<div class="metric${f ? ' flag' : ''}"><span>${l}</span><strong>${v}</strong></div>`).join('');
+      document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+    show('property');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyEmail() {
+      navigator.clipboard.writeText('joseph@eldo.network').then(() => {
+        const el = document.getElementById('copied');
+        el.textContent = 'Copied to clipboard';
+        setTimeout(() => el.textContent = '', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

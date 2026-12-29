@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eldo for government · Eldo Network LLC</title>
+  <meta name="description" content="Eldo Network LLC: GIS services, data engineering and dashboards, and cloud migration for cities, counties and special districts. Written scope; fixed price or capped hours." />
+  <meta property="og:title" content="Eldo for government · Eldo Network LLC" />
+  <meta property="og:description" content="GIS services, data engineering and dashboards, and cloud migration for cities, counties and special districts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eldo.network/government" />
+  <link rel="canonical" href="https://eldo.network/government" />
+  <meta name="theme-color" content="#faf8f3" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b08a3e'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    :root {
+      --bg: #faf8f3; --surface: #ffffff; --band: #f1ede4;
+      --ink: #1b2a3a; --muted: #4a5663; --line: #e3ddd1; --line-strong: #c9c1b2;
+      --accent: #2f5d50; --on-accent: #ffffff; --accent-2: #9a3f22; --detail: #b08a3e;
+      --shadow: 0 1px 2px rgba(27,42,58,.05), 0 8px 24px rgba(27,42,58,.06);
+      --head-font: 'Newsreader', Georgia, serif; --head-weight: 500; --head-tracking: -0.01em;
+      --body-font: 'Public Sans', system-ui, sans-serif;
+      --maxw: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body-font); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--head-font); font-weight: var(--head-weight); color: var(--ink); letter-spacing: var(--head-tracking); margin: 0; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+    h3 { font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    .muted { color: var(--muted); }
+    .label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    section { padding: 88px 0; }
+    .rule-top { border-top: 1px solid var(--line); }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--head-font); font-weight: 600; font-size: 1.2rem; }
+    .brand-mark { width: 14px; height: 14px; border-radius: 3px; background: var(--detail); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 1rem; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a.hide-sm { display: none; }
+    @media (min-width: 760px) { .nav-links a.hide-sm { display: inline; } }
+
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero { padding: 40px 0 88px; }
+    .hero-grid { display: grid; gap: 48px; align-items: start; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; } }
+    .hero .lede { margin-top: 24px; font-size: 1.2rem; color: var(--muted); max-width: 36em; }
+    .hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .card-head h3 { font-size: 1.1rem; }
+    .metric { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .metric:first-of-type { border-top: 0; }
+    .metric strong { font-family: var(--head-font); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .metric.flag strong { color: var(--accent-2); }
+    .card-foot { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
+
+    .split { display: grid; gap: 32px; }
+    @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+    .split .intro { margin-top: 16px; color: var(--muted); }
+
+    .ruled { list-style: none; margin: 0; padding: 0; }
+    .ruled li { padding: 20px 0; border-top: 1px solid var(--line); }
+    .ruled li:first-child { border-top: 0; padding-top: 0; }
+    .ruled h3 { font-family: var(--body-font); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; }
+    .ruled p { margin-top: 4px; color: var(--muted); }
+
+    .build-grid { margin-top: 48px; display: grid; gap: 16px; }
+    @media (min-width: 700px) { .build-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .build-grid { grid-template-columns: repeat(3, 1fr); } }
+    .build { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+    .build p { margin-top: 10px; color: var(--muted); }
+
+    .who { background: var(--band); padding: 56px 0; }
+    .who-list { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+    .who-list li { padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 500; }
+
+    .bigger-points { margin-top: 40px; display: grid; gap: 28px; }
+    @media (min-width: 800px) { .bigger-points { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+    .bigger-points div { border-top: 2px solid var(--detail); padding-top: 18px; }
+    .bigger-points p { margin-top: 8px; color: var(--muted); }
+
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .steps li { position: relative; padding: 0 0 28px 56px; counter-increment: s; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-weight: 600; font-size: 1rem; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps h3 { font-family: var(--body-font); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; padding-top: 4px; }
+    .steps p { margin-top: 4px; color: var(--muted); }
+    .pull { margin-top: 20px; font-family: var(--head-font); font-size: 1.3rem; line-height: 1.4; color: var(--ink); }
+
+    .about { max-width: 720px; }
+    .about p { margin-top: 20px; font-size: 1.15rem; }
+    .about ul { margin: 16px 0 0; padding-left: 1.2em; font-size: 1.15rem; }
+    .about li { margin-top: 8px; }
+    .fig { color: var(--accent); font-weight: 600; }
+
+    .quote-list { margin: 28px auto 0; max-width: 34em; text-align: left; padding-left: 1.4em; color: var(--muted); }
+    .quote-list li { margin-top: 8px; }
+    .quote-list strong { color: var(--ink); }
+    .contact { background: var(--band); text-align: center; }
+    .contact p { margin-top: 16px; color: var(--muted); font-size: 1.15rem; }
+    .contact .actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    #copied { margin-top: 12px; font-size: 0.95rem; color: var(--accent); min-height: 1.5em; }
+
+    footer { padding: 32px 0; font-size: 0.95rem; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); margin-left: 20px; }
+    .about .more { margin-top: 24px; font-size: 1.05rem; }
+  </style>
+  <style>
+    .facts { width: 100%; border-collapse: collapse; margin-top: 24px; max-width: 52em; }
+    .facts th, .facts td { text-align: left; vertical-align: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+    .facts tr:first-child th, .facts tr:first-child td { border-top: 0; }
+    .facts th { font-weight: 500; width: 34%; padding-right: 16px; }
+    .facts td span.sub { display: block; font-size: 0.92rem; color: var(--muted); }
+    .exp li { margin-top: 14px; }
+    .exp .yr { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand"><span class="brand-mark"></span>Eldo</a>
+      <div class="nav-links">
+        <a href="#work" class="hide-sm">The work</a>
+        <a href="#how" class="hide-sm">How a job runs</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="#company" class="hide-sm">Company data</a>
+        <a href="#contact" class="btn btn-ghost" style="padding:10px 18px">Ask about a project</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="label">Eldo Network LLC · For public agencies</p>
+          <h1 style="margin-top:16px">GIS, data and cloud services for cities, counties and districts.</h1>
+          <p class="lede">GIS data conversion and upkeep, data engineering and dashboards, and cloud migration, for agencies with small IT and GIS staff. Each job has a written scope and a fixed price or a capped number of hours.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Agency%20project">Email about a project</a>
+            <a class="btn btn-ghost" href="#work">See the work</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Address points for dispatch</h3>
+            <span class="muted" style="font-size:0.9rem">example</span>
+          </div>
+          <div class="metric"><span>Address points checked</span><strong>48,210</strong></div>
+          <div class="metric"><span>Matched to a street centerline</span><strong>47,655</strong></div>
+          <div class="metric flag"><span>Flagged for staff review</span><strong>555</strong></div>
+          <p class="card-foot">An example, not from a real project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="who">
+      <div class="wrap">
+        <p class="label">Who it's for</p>
+        <ul class="who-list">
+          <li>Cities and counties</li>
+          <li>Water, sewer and utility districts</li>
+          <li>Other special districts</li>
+          <li>Engineering and IT firms working for agencies</li>
+        </ul>
+        <p class="muted" style="margin-top:20px">Eldo Network LLC is based in Long Beach, California, and works remotely across the US.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>The work.</h2>
+        <p class="muted" style="margin-top:16px;max-width:38em">Three kinds of work, done in the systems your agency already runs.</p>
+        <div class="build-grid">
+          <div class="build"><h3>GIS services.</h3><p>GIS data conversion: record drawings, paper maps, CAD files and spreadsheets turned into GIS layers that line up with your map and pass agreed checks. GIS data maintenance for water, sewer and gas records, parcels, and the address points and street centerlines that 911 depends on. Data cleanup ahead of a Utility Network move.</p></div>
+          <div class="build"><h3>GIS administration and upgrades.</h3><p>ArcGIS Enterprise upgrades and moves from ArcMap to ArcGIS Pro, planned and tried in a test copy first. Enterprise geodatabases on PostgreSQL. Open-source GIS (PostGIS, GeoServer, QGIS) where an agency wants it.</p></div>
+          <div class="build"><h3>Data engineering.</h3><p>ETL pipelines that move data on a schedule between agency systems, county and state sources, and vendors. Data warehouses and databases on PostgreSQL, Snowflake or your cloud's own tools. Python and SQL.</p></div>
+          <div class="build"><h3>Dashboards and business intelligence.</h3><p>Power BI and Tableau dashboards for staff and leadership, and public maps and open data pages.</p></div>
+          <div class="build"><h3>Cloud migration.</h3><p>Servers, databases and ArcGIS Enterprise moved from on-premises to Azure, AWS or Google Cloud, or between clouds, in accounts your agency owns.</p></div>
+          <div class="build"><h3>As-needed GIS and data help.</h3><p>Remote help inside your own system for teams without a full-time GIS or data person, under an as-needed or on-call contract with a cap on hours.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="wrap split">
+        <div>
+          <h2>Ways to buy.</h2>
+        </div>
+        <ul class="ruled">
+          <li><h3>A quote under your purchasing limit.</h3><p>For small jobs your purchasing rules let staff buy directly.</p></li>
+          <li><h3>An as-needed or on-call contract.</h3><p>A cap on hours, with each task scoped in writing before it starts.</p></li>
+          <li><h3>Your RFP, RFQ or statement of qualifications.</h3><p>A response to your solicitation, on your forms.</p></li>
+          <li><h3>As a subconsultant.</h3><p>Under your engineering or IT firm's contract, at a fixed price per task.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="wrap">
+        <div style="max-width:46em">
+          <h2>What Eldo doesn't do.</h2>
+        </div>
+        <div class="bigger-points">
+          <div><h3>No survey, no stamp.</h3><p>No licensed surveying or stamped drawings. When a project needs them, Eldo works under your engineer or surveyor.</p></div>
+          <div><h3>No software to sell.</h3><p>The work is done in the tools you already run, Esri or open source.</p></div>
+          <div><h3>No field crews.</h3><p>Office and remote work. Field checks stay with your staff or your field contractor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="rule-top">
+      <div class="wrap split">
+        <div>
+          <h2>How a job runs.</h2>
+          <p class="pull">A written scope, a fixed price or capped hours, and changes tested before they go live.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Send the solicitation or a description.</h3><p>An RFP, a task, or a sample of the records and what they're for.</p></li>
+          <li><h3>Get a written scope and price.</h3><p>What goes in, what comes out, the checks it has to pass, the dates, and a fixed price or a not-to-exceed number of hours.</p></li>
+          <li><h3>Work in your environment.</h3><p>Remotely, through the access you approve. Changes are tried in a test copy first, with a plain update at each milestone.</p></li>
+          <li><h3>Data in the format you use.</h3><p>Geodatabase, feature service, shapefile, GeoPackage, PostGIS or spreadsheet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="experience" class="rule-top">
+      <div class="wrap">
+        <div class="about">
+          <h2>Experience.</h2>
+          <p>Eldo Network LLC was formed in January 2026. Its principal, Joseph Schwartz, has over fifteen years in GIS and data work, including nine years using Esri software at work. The work below is his own, from his roles at other organizations.</p>
+          <ul class="exp">
+            <li><strong>City of Garden Grove, California</strong> <span class="yr">2015–2020</span><br>GIS and data engineer, and the city's only GIS administrator, for every department. Kept the city's Esri servers running, including those for police and water, and ran the upgrades. Set up the police dispatch address system. Moved Public Works' storm drain, sewer and water records into a new enterprise geodatabase. Converted the city's fiber lines from CAD drawings into map layers. Ran about six major projects a year as technical lead and project manager.</li>
+            <li><strong>City of Long Beach, California</strong> <span class="yr">2020</span><br>Data engineer and technical lead for the city's COVID-19 reporting. Pulled data from city, county, state and vendor sources into public and internal dashboards on Microsoft Azure and Power BI, and automated the reports the state required.</li>
+            <li><strong>Sempra Energy</strong> <span class="yr">2012–2015</span><br>Cleaned up high-pressure gas pipeline records by matching old engineering drawings to the map. Automated the risk maps and compliance reports the state regulator requires. Built address checking that verified millions of addresses.</li>
+            <li><strong>Caltech</strong> <span class="yr">2011–2012</span><br>GIS analyst. Designed a campus-wide online map of buildings, infrastructure and assets from aerial photos, engineering drawings and survey data.</li>
+            <li><strong>A Fortune 500 company</strong> <span class="yr">2020–present</span><br>Leads data engineering for corporate security analytics: daily pipelines from dozens of systems. Led the move of the data platform from AWS to Azure.</li>
+            <li><strong>A consumer food-data start-up</strong> <span class="yr">2022–2026</span><br>Head of Technology. Did its GIS work, collecting and cleaning over a million restaurant locations, and moved its production platform from AWS to Google Cloud.</li>
+          </ul>
+          <p class="more"><a href="/about">More about Joseph's background</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="company" class="rule-top">
+      <div class="wrap">
+        <h2>Company data.</h2>
+        <table class="facts">
+          <tr><th>Legal name</th><td>Eldo Network LLC</td></tr>
+          <tr><th>Entity</th><td>California limited liability company, formed January 2026</td></tr>
+          <tr><th>Based in</th><td>Long Beach, California</td></tr>
+          <tr><th>NAICS</th><td>541370 GIS and mapping services (no licensed surveying)<span class="sub">541511 Custom computer programming · 541512 Computer systems design · 541519 Other computer related services · 518210 Data processing and hosting</span></td></tr>
+          <tr><th>Contact</th><td>joseph@eldo.network</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Ask about a project.</h2>
+        <p>Send the solicitation or a short description. You'll get a written scope and a price before any work starts. A one-page capability statement is available on request.</p>
+        <ol class="quote-list">
+          <li><strong>The project:</strong> an RFP or RFQ, a task order, or a few lines on what's needed.</li>
+          <li><strong>Your system:</strong> Esri and its version, open source, your cloud, or the databases involved.</li>
+          <li><strong>The result and timing:</strong> what the finished work is for, and any deadline.</li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:joseph@eldo.network?subject=Agency%20project">Email Joseph</a>
+          <button class="btn btn-ghost" onclick="copyEmail()">joseph@eldo.network</button>
+        </div>
+        <div id="copied" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Eldo Network LLC</span>
+      <span><a href="/">Home</a><a href="/business">For business</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function copyEmail() {
+      const done = () => { document.getElementById('copied').textContent = 'Copied.'; };
+      try { navigator.clipboard.writeText('joseph@eldo.network').then(done, done); } catch (e) { done(); }
+    }
+  </script>
+</body>
+</html>

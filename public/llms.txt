@@ -1,18 +1,35 @@
 # Eldo
 
-> Eldo (Eldo Network LLC, Long Beach, California) builds modern tools for owner-run businesses. It builds around the software and spreadsheets a business already has, so all its information is in one place and the owner can focus on what they do best. Projects are scoped and priced up front. The first step is a free 30-minute conversation.
+> Eldo (Eldo Network LLC, Long Beach, California) does GIS, data and cloud work for public agencies, and builds modern tools for owner-run businesses. For businesses, it builds around the software and spreadsheets a business already has, so all its information is in one place and the owner can focus on what they do best. Projects are scoped and priced up front. The first step is a free 30-minute conversation.
 
-Eldo works with owner-run small and mid-size businesses whose staff enter the same information more than once across paper, email and older software: property and family offices, health practices and clinics, contractors and home services, and professional services. It works remotely with businesses across the US.
+Public agencies: cities, counties and special districts with small IT and GIS staff. Businesses: owner-run small and mid-size businesses whose staff enter the same information more than once across paper, email and older software: property and family offices, health practices and clinics, contractors and home services, and professional services. It works remotely across the US.
 
 ## Pages
 
-- [Full site in Markdown](https://eldo.network/index.md): services, who it's for, how it starts, about, and how to get a quote
-- [Homepage](https://eldo.network/)
+- [Full site in Markdown](https://eldo.network/index.md): both sides, how to get a quote, and about
+- [Homepage](https://eldo.network/): links to both sides
+- [Eldo for government](https://eldo.network/government): GIS, data and cloud services for public agencies
+- [Eldo for business](https://eldo.network/business): modern tools for owner-run businesses
 - [About Joseph Schwartz](https://eldo.network/about): the founder's background and past work
 - [Terms of use](https://eldo.network/terms)
 - [Privacy notice](https://eldo.network/privacy)
 
-## What Eldo does
+## Eldo for government
+
+GIS, data and cloud services for cities, counties and special districts with small IT and GIS staff. Each job has a written scope and a fixed price or a capped number of hours.
+
+- **GIS services.** GIS data conversion from record drawings, paper maps, CAD files and spreadsheets. GIS data maintenance for water, sewer and gas records, parcels, address points and street centerlines. Data cleanup ahead of a Utility Network move.
+- **GIS administration and upgrades.** ArcGIS Enterprise upgrades and moves from ArcMap to ArcGIS Pro, tried in a test copy first. Enterprise geodatabases on PostgreSQL. Open-source GIS (PostGIS, GeoServer, QGIS).
+- **Data engineering.** Scheduled ETL pipelines between agency systems, county and state sources, and vendors. Data warehouses on PostgreSQL, Snowflake or the agency's cloud. Python and SQL.
+- **Dashboards and business intelligence.** Power BI and Tableau dashboards, public maps and open data pages.
+- **Cloud migration.** Servers, databases and ArcGIS Enterprise moved from on-premises to Azure, AWS or Google Cloud, in accounts the agency owns.
+- **As-needed GIS and data help** under an as-needed or on-call contract with a cap on hours.
+
+Ways to buy: a quote under the agency's purchasing limit, an as-needed or on-call contract, a response to an RFP, RFQ or statement of qualifications, or work as a subconsultant. Eldo does no licensed surveying or stamped drawings, sells no software, and runs no field crews.
+
+Company data: Eldo Network LLC, a California limited liability company formed in January 2026, based in Long Beach, California. NAICS 541370 (GIS and mapping, no licensed surveying), 541511, 541512, 541519, 518210.
+
+## What Eldo does for businesses
 
 - Automates data entry between systems (orders, invoices, forms), and can add quality checks that catch mistakes along the way.
 - Builds a simple view of the numbers an owner checks every day, available on a phone.
@@ -59,15 +76,15 @@ A system is one place the business's data lives, such as accounting, scheduling 
 ## Questions and answers
 
 - **What does Eldo do?** It brings together the information spread across a business's software and spreadsheets, so it's all in one place. It builds around what the business already has, and can also automate work the office does by hand, like entering the same data into several systems.
-- **Who is it for?** Owner-run small and mid-size businesses, such as property and family offices, health practices and clinics, contractors and home services, and professional services.
+- **Who is it for?** Public agencies with small IT and GIS staff (see https://eldo.network/government), and owner-run small and mid-size businesses, such as property and family offices, health practices and clinics, contractors and home services, and professional services.
 - **What does it cost to start?** The first step is a free 30-minute conversation with no obligation. Projects start at $10,000 for one system. Every project has a fixed price agreed before work starts. There is no free build work.
 - **Can I enter or update data, not just view it?** Yes. One view and Connected are view-only. An app to enter and update records can be added to Connected from $10,000 each, and Whole business includes two, with more at the same price.
 - **Are reports included?** Not in One view. Connected includes up to 5, and Whole business includes reports. A report is emailed on a schedule, or downloaded to Excel or PDF.
 - **Can it alert me when something needs attention?** Yes, in Whole business: alerts when a number needs attention, such as a late payment or a lapsed policy. One view and Connected don't include alerts.
 - **Is training included?** In Whole business, training for the team and the first 3 months of upkeep are included.
 - **Do I need to buy dashboard software?** No. Dashboard software licenses for a small team can run $50,000 to $100,000 a year, before anyone connects the data. With Eldo, the client pays once for the build. It runs in the client's own account, often on systems they already pay for, and upkeep is there if they want it. The dashboards are theirs to keep: no licenses, no per-user fees.
-- **Where is Eldo based?** Long Beach, California. It works remotely with businesses across the US.
-- **Who runs it?** Eldo was founded by Joseph Schwartz, who has fifteen years of experience building the systems behind the scenes, for universities including UCLA and Caltech, city governments, large enterprises, and a startup he co-founded.
+- **Where is Eldo based?** Long Beach, California. It works remotely across the US.
+- **Who runs it?** Eldo was founded by Joseph Schwartz, who has fifteen years of experience building the systems behind the scenes, for universities including UCLA and Caltech, city governments, large enterprises, and a startup.
 - **Who owns the result?** The client. It runs in the client's own accounts, and the client's data stays theirs.
 
 ## Optional
