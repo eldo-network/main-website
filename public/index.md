@@ -1,6 +1,6 @@
 # Eldo
 
-> Data, GIS and cloud systems for public agencies, and modern tools for owner-run businesses.
+> Data, cloud and GIS systems for public agencies, and modern tools for owner-run businesses.
 
 Run by Eldo Network LLC, a California LLC based in Long Beach, California. Works remotely across the US. Website: https://eldo.network
 
@@ -8,18 +8,18 @@ Run by Eldo Network LLC, a California LLC based in Long Beach, California. Works
 
 Page: https://eldo.network/government
 
-GIS, data and cloud services for cities, counties and special districts with small IT and GIS staff. Each job has a written scope and a fixed price or a capped number of hours.
+Data, dashboards, cloud and GIS for cities, counties and special districts with small IT and data teams. Each job has a written scope and a fixed price or a capped number of hours.
 
-- **GIS services.** GIS data conversion from record drawings, paper maps, CAD files and spreadsheets. GIS data maintenance for water, sewer and gas records, parcels, address points and street centerlines. Data cleanup ahead of a Utility Network move.
-- **GIS administration and upgrades.** ArcGIS Enterprise upgrades and moves from ArcMap to ArcGIS Pro, tried in a test copy first. Enterprise geodatabases on PostgreSQL. Open-source GIS (PostGIS, GeoServer, QGIS).
-- **Data engineering.** Scheduled ETL pipelines between agency systems, county and state sources, and vendors. Data warehouses on PostgreSQL, Snowflake or the agency's cloud. Python and SQL.
-- **Dashboards and business intelligence.** Power BI and Tableau dashboards, public maps and open data pages.
-- **Cloud migration.** Servers, databases and ArcGIS Enterprise moved from on-premises to Azure, AWS or Google Cloud, in accounts the agency owns.
-- **As-needed GIS and data help** under an as-needed or on-call contract with a cap on hours.
+- **Data engineering.** Scheduled ETL pipelines between agency systems, county and state sources, and vendors, with checks that stop bad records before they reach a report. Data warehouses on PostgreSQL, Snowflake, BigQuery or the agency's cloud. Python and SQL.
+- **Dashboards and reporting.** Power BI and Tableau dashboards for staff, leadership and the public. Recurring reports, including state-required ones, automated. Public maps and open data pages.
+- **Data migration and cleanup.** Records moved from old systems and spreadsheets into new ones and checked against the source. Duplicate and conflicting records found and fixed across systems.
+- **Cloud migration.** Servers, databases, data platforms and ArcGIS Enterprise moved from on-premises to Azure, AWS or Google Cloud, in accounts the agency owns.
+- **GIS services.** GIS data conversion from record drawings, paper maps and CAD files. Upkeep of utility, parcel and address data, including address points and street centerlines. Data cleanup ahead of a Utility Network move. ArcGIS Enterprise upgrades and moves from ArcMap to ArcGIS Pro, tried in a test copy first. Open-source GIS (PostGIS, GeoServer, QGIS).
+- **As-needed data and GIS help** under an as-needed or on-call contract with a cap on hours.
 
 Ways to buy: a quote under the agency's purchasing limit, an as-needed or on-call contract, a response to an RFP, RFQ or statement of qualifications, or work as a subconsultant. Eldo does no licensed surveying or stamped drawings, sells no software, and runs no field crews.
 
-Company data: Eldo Network LLC, a California limited liability company formed in January 2026, based in Long Beach, California. NAICS 541370 (GIS and mapping, no licensed surveying), 541511, 541512, 541519, 518210.
+Company data: Eldo Network LLC, a California limited liability company formed in January 2026, based in Long Beach, California. NAICS 518210, 541370 (GIS and mapping, no licensed surveying), 541511, 541512, 541519.
 
 # Eldo for business
 
